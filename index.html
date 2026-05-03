@@ -1,0 +1,254 @@
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportyStyle</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-brand">⚡ SportyStyle</div>
+    <nav class="nav-links">
+      <a href="#productos">Productos</a>
+      <a href="#carrito">Carrito <span class="cart-badge" id="cartCount">0</span></a>
+    </nav>
+    <div class="nav-auth">
+      <div id="btnLogin">
+        <button class="btn-login" onclick="login()">Iniciar sesión</button>
+      </div>
+      <div id="userInfo" class="hidden">
+        <span id="welcomeMsg" class="welcome-text"></span>
+        <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">Nueva colección 2025</p>
+      <h1>Rinde al<br /><span class="accent">máximo.</span></h1>
+      <p class="hero-sub">Ropa técnica para quienes no se detienen.</p>
+      <a href="#productos" class="btn-hero">Ver productos</a>
+    </div>
+    <div class="hero-deco">
+      <div class="circle c1"></div>
+      <div class="circle c2"></div>
+      <div class="circle c3"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos" class="section-productos">
+    <h2 class="section-title">Nuestros Productos</h2>
+
+    <div class="categoria-label">👕 Camisetas Deportivas</div>
+    <div class="productos-grid">
+
+      <div class="card" data-id="1" data-nombre="Camiseta Dry-Fit Pro" data-precio="15990">
+        <div class="card-img" style="background:#1a1a2e;">
+          <span class="emoji-img">👕</span>
+        </div>
+        <div class="card-body">
+          <h3>Camiseta Dry-Fit Pro</h3>
+          <p>Tejido transpirable de secado ultra rápido. Ideal para entrenamientos de alta intensidad.</p>
+          <div class="card-footer">
+            <span class="precio">$15.990</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito(this)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-id="2" data-nombre="Camiseta Compresion Elite" data-precio="19990">
+        <div class="card-img" style="background:#16213e;">
+          <span class="emoji-img">🏋️</span>
+        </div>
+        <div class="card-body">
+          <h3>Camiseta Compresión Elite</h3>
+          <p>Soporte muscular avanzado con tela de compresión de 4 vías de elasticidad.</p>
+          <div class="card-footer">
+            <span class="precio">$19.990</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito(this)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-id="3" data-nombre="Camiseta Running Lite" data-precio="12990">
+        <div class="card-img" style="background:#0f3460;">
+          <span class="emoji-img">🏃</span>
+        </div>
+        <div class="card-body">
+          <h3>Camiseta Running Lite</h3>
+          <p>Ultraligera con reflectantes para correr en cualquier condición de luz.</p>
+          <div class="card-footer">
+            <span class="precio">$12.990</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito(this)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="categoria-label">👖 Pantalones Deportivos</div>
+    <div class="productos-grid">
+
+      <div class="card" data-id="4" data-nombre="Pantalon Jogger Pro" data-precio="24990">
+        <div class="card-img" style="background:#533483;">
+          <span class="emoji-img">👖</span>
+        </div>
+        <div class="card-body">
+          <h3>Pantalón Jogger Pro</h3>
+          <p>Cintura elástica ajustable, bolsillos con cierre y tela antihumedad.</p>
+          <div class="card-footer">
+            <span class="precio">$24.990</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito(this)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-id="5" data-nombre="Shorts Training" data-precio="14990">
+        <div class="card-img" style="background:#6a0572;">
+          <span class="emoji-img">🩳</span>
+        </div>
+        <div class="card-body">
+          <h3>Shorts Training 5"</h3>
+          <p>Corte atlético con forro interior y tecnología anti-rozadura.</p>
+          <div class="card-footer">
+            <span class="precio">$14.990</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito(this)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-id="6" data-nombre="Calza Compresion Total" data-precio="22990">
+        <div class="card-img" style="background:#3d0066;">
+          <span class="emoji-img">🧘</span>
+        </div>
+        <div class="card-body">
+          <h3>Calza Compresión Total</h3>
+          <p>Soporte total para piernas, perfecta para yoga, crossfit y ciclismo.</p>
+          <div class="card-footer">
+            <span class="precio">$22.990</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito(this)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="categoria-label">🎽 Accesorios de Deporte</div>
+    <div class="productos-grid">
+
+      <div class="card" data-id="7" data-nombre="Guantes Gym Grip" data-precio="8990">
+        <div class="card-img" style="background:#004e64;">
+          <span class="emoji-img">🧤</span>
+        </div>
+        <div class="card-body">
+          <h3>Guantes Gym Grip</h3>
+          <p>Protección palmar con agarre antideslizante para pesas y barras.</p>
+          <div class="card-footer">
+            <span class="precio">$8.990</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito(this)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-id="8" data-nombre="Botella Termica 750ml" data-precio="11990">
+        <div class="card-img" style="background:#007c77;">
+          <span class="emoji-img">🍶</span>
+        </div>
+        <div class="card-body">
+          <h3>Botella Térmica 750ml</h3>
+          <p>Doble pared de acero inoxidable, mantiene frío 24h y calor 12h.</p>
+          <div class="card-footer">
+            <span class="precio">$11.990</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito(this)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-id="9" data-nombre="Banda Resistencia Pack" data-precio="9990">
+        <div class="card-img" style="background:#00a896;">
+          <span class="emoji-img">💪</span>
+        </div>
+        <div class="card-body">
+          <h3>Banda Resistencia Pack</h3>
+          <p>Set de 5 bandas de distintos niveles de resistencia para todo tipo de ejercicios.</p>
+          <div class="card-footer">
+            <span class="precio">$9.990</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito(this)">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CARRITO -->
+  <section id="carrito" class="section-carrito">
+    <h2 class="section-title">🛒 Tu Carrito</h2>
+    <div id="carritoVacio" class="carrito-vacio">
+      <p>Tu carrito está vacío. ¡Agrega productos para comenzar!</p>
+    </div>
+    <div id="carritoItems" class="carrito-items hidden"></div>
+    <div id="carritoTotal" class="carrito-total hidden">
+      <div class="total-line">
+        <span>Total:</span>
+        <strong id="totalPrecio">$0</strong>
+      </div>
+      <button class="btn-pagar" onclick="mostrarFormulario()">Proceder al pago →</button>
+    </div>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section id="formularioPago" class="section-form hidden">
+    <h2 class="section-title">💳 Datos de Pago y Envío</h2>
+    <div class="form-container">
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input type="text" id="fNombre" placeholder="Ej: Juan Pérez" />
+        <span class="error-msg" id="errNombre"></span>
+      </div>
+      <div class="form-group">
+        <label>Dirección de envío</label>
+        <input type="text" id="fDireccion" placeholder="Ej: Av. Principal 123, Santiago" />
+        <span class="error-msg" id="errDireccion"></span>
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" id="fEmail" placeholder="tucorreo@gmail.com" />
+        <span class="error-msg" id="errEmail"></span>
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="tel" id="fTelefono" placeholder="Ej: 56912345678" maxlength="12" />
+        <span class="error-msg" id="errTel"></span>
+      </div>
+      <button class="btn-confirmar" onclick="confirmarPago()">Confirmar compra ✓</button>
+    </div>
+  </section>
+
+  <!-- CONFIRMACION -->
+  <section id="confirmacion" class="section-confirmacion hidden">
+    <div class="confirm-box">
+      <div class="confirm-icon">✅</div>
+      <h2>¡Gracias por tu compra!</h2>
+      <p id="confirmNombre"></p>
+      <div id="confirmResumen" class="confirm-resumen"></div>
+      <button class="btn-volver" onclick="volverInicio()">Volver a la tienda</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <p>© 2025 SportyStyle · Todos los derechos reservados</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+
